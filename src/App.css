@@ -1,0 +1,202 @@
+:root {
+  --primary: #4F46E5;        
+  --primary-light: #030712;  
+  --accent-green: #10B981;
+  --red: #EF4444;            
+  --text-dark: #1E293B;
+  --card-bg: hsl(268, 100%, 97%);
+  --glow-blue: rgba(50, 132, 194, 0.45);
+  --glow-red: rgba(239, 68, 68, 0.55);
+  --glow-green: rgba(16, 185, 129, 0.55);
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, #C7D2FE, #E0E7FF);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.app {
+  max-width: 650px;
+  width: 90%;
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.app:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatingText {
+  0%   { transform: translate(-50%, -52%) rotate(-12deg); }
+  100% { transform: translate(-48%, -48%) rotate(-12deg); }
+}
+.title {
+  color: var(--primary);
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.counter {
+  font-size: 15px;
+  color: #64748B;
+  margin-bottom: 25px;
+}
+.question-text {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.option-btn {
+  padding: 15px;
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  background: lavender;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--text-dark);
+}
+.option-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.03);
+  box-shadow: 0 0 18px var(--glow-blue);
+}
+.option-btn:active {
+  transform: scale(0.96);
+}
+.selected {
+background: var(--primary);
+color: white;
+box-shadow: 0 0 15px var(--glow-blue);
+}
+.correct {
+background: var(--accent-green);
+border-color: var(--accent-green);
+color: white;
+box-shadow: 0 0 18px var(--glow-green);
+}
+.wrong {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  box-shadow: 0 0 20px var(--glow-red);
+}
+.next-btn {
+  margin-top: 35px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #6366F1, #EC4899);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.35);
+}
+.next-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+}
+.result-box {
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 40px;
+}
+.result-box h2 {
+  font-size: 30px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.result-box p {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.restart-btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #6366F1, #EC4899);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.restart-btn:hover {
+  transform: scale(1.04);
+}
+.splash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(to bottom right, #c7d2fe, #e5deff);
+  animation: fadeIn 2s ease-out;
+}
+.splash-title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #6a5af9, #ff4d79);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.splash-sub {
+  font-size: 1.3rem;
+  margin-top: 10px;
+  color: #0d0101;
+}
+.quiz-background {
+  position: relative;
+  overflow: hidden;
+}
+.quiz-background::before {
+  content: "Quizzy  Quizzy  Quizzy  Quizzy  Quizzy  Quizzy ";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  font-size: 90px;
+  font-family: "Pacifico", cursive;
+  color: rgba(150, 120, 255, 0.15);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  text-shadow: 0 0 18px rgba(160, 140, 255, 0.35);
+  pointer-events: none;
+  user-select: none;
+  animation: floatingText 12s ease-in-out infinite;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 5;
+}
+
+
+
+
+
+
